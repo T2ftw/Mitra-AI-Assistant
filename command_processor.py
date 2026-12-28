@@ -1,8 +1,10 @@
 import re
+from intent_recognition import recognize_intent
 from system_operations import get_time,get_date
 
 def process_command(command): # Receives whatever the user types (main.py)
     command_found = False
+    intents = recognize_intent(command)
 
 
     if re.search(r"\b(time|timing|clock)\b",command.lower()):
@@ -16,6 +18,11 @@ def process_command(command): # Receives whatever the user types (main.py)
     
     if not command_found:
         print("Sorry sir, I did not understand your command.")
+
+
+
+
+
 
     
 
